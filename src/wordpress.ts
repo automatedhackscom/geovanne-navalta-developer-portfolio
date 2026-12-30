@@ -175,3 +175,9 @@ export function filterWordPressThemes(query: string) {
   const q=query.trim().toLowerCase()
   return wordpressThemes.filter(t=>!q || (t.title+' '+t.version).toLowerCase().includes(q))
 }
+
+export const wordpressSourceRepository = 'https://github.com/automatedhackscom/geovanne-navalta-wordpress-theme-source-samples'
+export const publishedWordPressThemes = wordpressThemes.filter(t => t.id === 'atlanta-lumina')
+export function wordpressSourceLink(id: typeof wordpressThemes[number]['id']) {
+  return publishedWordPressThemes.some(t => t.id === id) ? wordpressSourceRepository + '/tree/main/themes/' + id : undefined
+}

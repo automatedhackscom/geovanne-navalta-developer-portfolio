@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { software } from './software'
-import { wordpressThemes, filterWordPressThemes } from './wordpress'
+import { androidProjects, androidSourceRepository } from './android'
+import { publishedWordPressThemes, wordpressSourceLink } from './wordpress'
 import { categories, experience, filterProjects, profile, skillGroups, type Category, type Project } from './data'
 
 function Icon({name, size=20}: {name:string;size?:number}) {
@@ -42,7 +43,6 @@ export default function App(){
   const [theme,setTheme]=useState<'dark'|'light'>(()=>{try{const t=localStorage.getItem('gn-theme');if(t==='dark'||t==='light')return t}catch{}return window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'})
   const [category,setCategory]=useState<Category>('All')
   const [query,setQuery]=useState('')
-  const [themeQuery,setThemeQuery]=useState('')
   const [selected,setSelected]=useState<Project|null>(null)
   const [mobileOpen,setMobileOpen]=useState(false)
   const opener=useRef<HTMLButtonElement|null>(null)
@@ -53,7 +53,7 @@ export default function App(){
     <a className="skip-link" href="#main">Skip to content</a>
     <header className="header"><div className="shell nav">
       <a className="brand" href="#top"><span className="monogram">GN<span>.</span></span><span>Geovanne Navalta<small>Developer portfolio</small></span></a>
-      <nav aria-label="Main navigation" className={mobileOpen?'nav-links open':'nav-links'}>{[['Work','work'],['Software','software'],['Themes','themes'],['Skills','skills'],['Experience','experience'],['Contact','contact']].map(([label,id])=><a key={id} href={'#'+id} onClick={()=>setMobileOpen(false)}>{label}</a>)}</nav>
+      <nav aria-label="Main navigation" className={mobileOpen?'nav-links open':'nav-links'}>{[['Work','work'],['Software','software'],['Themes','themes'],['Android','android'],['Skills','skills'],['Experience','experience'],['Contact','contact']].map(([label,id])=><a key={id} href={'#'+id} onClick={()=>setMobileOpen(false)}>{label}</a>)}</nav>
       <div className="flex items-center gap-2"><button className="icon-button" aria-label={'Switch to '+(theme==='dark'?'light':'dark')+' mode'} onClick={()=>setTheme(t=>t==='dark'?'light':'dark')}><Icon name={theme==='dark'?'sun':'moon'}/></button><button className="icon-button mobile-menu" aria-label="Toggle navigation" aria-expanded={mobileOpen} onClick={()=>setMobileOpen(v=>!v)}><Icon name={mobileOpen?'close':'menu'}/></button><a className="nav-github" href={profile.github} target="_blank" rel="noreferrer">GitHub <Icon name="arrow" size={15}/></a></div>
     </div></header>
     <main id="main">
@@ -91,13 +91,14 @@ export default function App(){
         </article>)}</div>
       </div></section>
       <section id="themes" className="section shell">
-        <div className="section-heading"><div><p className="eyebrow">WORDPRESS ENGINEERING</p><h2>Custom theme archive<span className="accent">.</span></h2><p>Recovered development archives for service-business websites. Each listed release has a verified theme header and intact source archive.</p></div></div>
-        <div className="wp-archive-summary"><div><strong>{wordpressThemes.length}</strong><span>Theme archives</span></div><div><strong>PHP / JS</strong><span>WordPress theme engineering</span></div><div><strong>Source review</strong><span>Public release pending further verification</span></div></div>
-        <p className="wp-archive-note">Historical development examples, not a claim of current installation, client endorsement, or production readiness. Source release is pending security, redistribution-rights, PHP and WordPress staging verification. No client credentials, media, private analytics, or live integration details are included here.</p>
-        <label className="search wp-search"><Icon name="search" size={18}/><input type="search" aria-label="Search WordPress themes" placeholder="Search theme names or versions…" value={themeQuery} onChange={e=>setThemeQuery(e.target.value)}/></label>
-        <p className="result-count" role="status">{filterWordPressThemes(themeQuery).length} themes</p>
-        <div className="wp-theme-grid">{filterWordPressThemes(themeQuery).map(t=><article className="wp-theme-card" key={t.id}><Icon name="code" size={19}/><div><h3>{t.title}</h3><p>WordPress theme · archived source</p></div><span className="software-version">v{t.version}</span></article>)}</div>
-        {filterWordPressThemes(themeQuery).length===0&&<p className="wp-archive-note">No matching themes. Try another search.</p>}
+        <div className="section-heading"><div><p className="eyebrow">WORDPRESS ENGINEERING</p><h2>Custom WordPress themes<span className="accent">.</span></h2><p>Original archived WordPress theme releases with complete source, assets and documentation.</p></div></div>
+        <div className="wp-theme-grid">{publishedWordPressThemes.map(t=><article className="wp-theme-card" key={t.id}><Icon name="code" size={19}/><div><h3>{t.title}</h3><p>WordPress · original theme project</p><a className="text-link" href={wordpressSourceLink(t.id)} target="_blank" rel="noreferrer">View complete source project <Icon name="arrow" size={15}/></a></div><span className="software-version">v{t.version}</span></article>)}</div>
+        <p className="wp-archive-note">Historical release, not a claim of current installation or WordPress runtime certification.</p>
+      </section>
+      <section id="android" className="section shell">
+        <div className="section-heading"><div><p className="eyebrow">NATIVE MOBILE DEVELOPMENT</p><h2>Android Studio projects<span className="accent">.</span></h2><p>17 original Android Studio source projects with Gradle configuration, Java implementation and resources.</p></div></div>
+        <div className="wp-theme-grid">{androidProjects.map(t=><article className="wp-theme-card" key={t.id}><Icon name="code" size={19}/><div><h3>{t.title}</h3><p>Native Android project</p><a className="text-link" href={androidSourceRepository+'/tree/main/apps/'+t.id} target="_blank" rel="noreferrer">View full source project <Icon name="arrow" size={15}/></a></div><span className="software-version">v{t.version}</span></article>)}</div>
+        <p className="wp-archive-note">Source integrity and Java syntax checked. Full APK builds and device tests are not claimed. The GPS release uses a placeholder network endpoint.</p>
       </section>
       <section id="skills" className="section band"><div className="shell"><div className="section-heading"><div><p className="eyebrow">TECHNICAL TOOLKIT</p><h2>Skills & technologies<span className="accent">.</span></h2><p>Tools used across development, integrations, automation and delivery.</p></div></div>
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">{skillGroups.map(g=><article className="skill-card" key={g.title}><Icon name="code"/><h3>{g.title}</h3><div className="tags">{g.items.map(s=><span key={s}>{s}</span>)}</div></article>)}</div></div>
@@ -105,7 +106,7 @@ export default function App(){
       <section id="experience" className="section shell"><div className="section-heading"><div><p className="eyebrow">CAREER JOURNEY</p><h2>Experience<span className="accent">.</span></h2><p>From remote content support to engineering, automation and technical leadership.</p></div></div><div className="timeline">{experience.map(e=><article className="timeline-item" key={e.period}><div className="period">{e.period}</div><div><h3>{e.title}</h3><p>{e.description}</p></div></article>)}</div><a href={profile.about} className="text-link mt-6" target="_blank" rel="noreferrer">More professional background <Icon name="arrow" size={16}/></a></section>
       <section id="contact" className="shell section contact-section"><div className="contact-panel"><div><p className="eyebrow">LET'S CONNECT</p><h2>Have a project in mind?</h2><p>I'm open to remote engineering roles, long-term engagements and contract opportunities.</p><a className="button primary mt-6" href={'mailto:'+profile.email}><Icon name="mail"/> Email me</a></div><div className="contact-links"><a href={'mailto:'+profile.email}><span>Email</span><strong>{profile.email}</strong><Icon name="arrow"/></a><a href={profile.website} target="_blank" rel="noreferrer"><span>Personal website</span><strong>geovannenavalta.com</strong><Icon name="arrow"/></a><a href={profile.studio} target="_blank" rel="noreferrer"><span>Developer-led services</span><strong>automatedhacks.com</strong><Icon name="arrow"/></a><a href={profile.github} target="_blank" rel="noreferrer"><span>GitHub</span><strong>automatedhackscom</strong><Icon name="arrow"/></a><a href={import.meta.env.BASE_URL+'resume.txt'} download><span>Career summary</span><strong>Download resume summary</strong><Icon name="download"/></a></div></div></section>
     </main>
-    <footer><div className="shell footer"><span>© 2026 Geovanne Navalta · v1.2.0</span><span>Project references are self-published; architecture diagrams are illustrative.</span><a href="#top">Back to top ↑</a></div></footer>
+    <footer><div className="shell footer"><span>© 2026 Geovanne Navalta · v1.3.0</span><span>Project references are self-published; architecture diagrams are illustrative.</span><a href="#top">Back to top ↑</a></div></footer>
     <ProjectDialog project={selected} onClose={closeProject}/>
   </>
 }

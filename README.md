@@ -42,7 +42,7 @@ In repository Settings → Pages, select **GitHub Actions** as the source, then 
 - [Content sources and editorial decisions](docs/SOURCES.md)
 - [Maintenance guide](docs/MAINTENANCE.md)
 
-Version 1.2.0 · Developer: Geovanne Navalta · https://geovannenavalta.com/
+Version 1.3.0 · Developer: Geovanne Navalta · https://geovannenavalta.com/
 
 ## Independent software additions (v1.1.0)
 
@@ -55,6 +55,7 @@ Six reviewed personal source archives are showcased with their release versions,
 - [media](https://github.com/automatedhackscom/geovanne-navalta-media-converter)
 - [drive-audit](https://github.com/automatedhackscom/geovanne-navalta-google-drive-storage-audit)
 
-## Custom WordPress archive (v1.2.0)
+## Public source projects (v1.3.0)
 
-A searchable catalog of 34 recovered theme archives displays only source-derived titles and versions. It does not publish theme code, customer information, integrations, media, or unverified repository links. PHP lint and WordPress staging checks remain outstanding. See docs/WORDPRESS_ARCHIVE.md.
+- [Atlanta Lumina WordPress theme](https://github.com/automatedhackscom/geovanne-navalta-wordpress-theme-source-samples/tree/main/themes/atlanta-lumina): complete archive-derived theme.
+- [17 Android Studio projects](https://github.com/automatedhackscom/geovanne-navalta-android-app-portfolio): original project source, Gradle configuration, resources and documentation. No APK or physical-device validation claim.
