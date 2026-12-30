@@ -1,0 +1,3 @@
+# WordPress archive catalog (v1.2.0)
+
+34 uniquely named WordPress source archives were identified by inspecting theme headers after a filename-based inventory of saved ZIP metadata. Archive integrity, required theme files, JavaScript syntax and JSON parsing passed. PHP lint and isolated WordPress runtime were not available. Only title and version metadata are shown publicly. No claim is made about current deployment, client approval, active installations, or functional certification. No new theme source repositories are linked until publication clearance. Existing independent software links are preserved. 
