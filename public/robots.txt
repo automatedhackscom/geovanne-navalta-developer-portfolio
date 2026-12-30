@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://automatedhackscom.github.io/geovanne-navalta-developer-portfolio/sitemap.xml

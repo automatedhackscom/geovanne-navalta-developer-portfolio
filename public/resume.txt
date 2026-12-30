@@ -1,0 +1,32 @@
+GEOVANNE NAVALTA
+Full-Stack Developer & Technical Project Manager
+Davao City, Philippines | Remote | UTC+8
+geovannenavalta20234@gmail.com
+https://geovannenavalta.com/ | https://automatedhacks.com/
+
+PROFILE
+Remote professional work since May 2014, beginning with virtual assistance and blog writing and progressing into freelance development. Approximately five years of project management experience. Focus on web applications, WordPress, cloud, APIs, automation and technical SEO.
+
+EXPERIENCE
+2026: Multi-site development, technical SEO, operational reporting and maintenance.
+2023–2026: Independent full-stack development and technical consulting.
+2021–2023: Web development and automation.
+2017–2021: Freelance web and full-stack development.
+May 2014: Started remote professional work.
+
+SELECTED PROJECTS
+LeadGen Command Center — Cloudflare and Apps Script operations dashboard.
+Role-based onboarding portal — document workflows, reviewer access and notifications.
+WordPress engineering — custom components, plugins and technical QA.
+Google Workspace automation — scheduled reporting and structured processing.
+Data extraction and browser tools — normalized exports and browser automation.
+Automated Hacks — web development and automation service presence.
+
+TECHNOLOGIES
+JavaScript, TypeScript, React, Next.js, PHP, Python, REST APIs, WordPress, Shopify,
+Cloudflare, Google Workspace, SQL, technical SEO, Git and quality assurance.
+
+Public professional references:
+https://geovannenavalta.com/About
+https://geovannenavalta.com/Portfolio
+https://automatedhacks.com/
