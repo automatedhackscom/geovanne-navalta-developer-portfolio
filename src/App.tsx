@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { software } from './software'
 import { categories, experience, filterProjects, profile, skillGroups, type Category, type Project } from './data'
 
 function Icon({name, size=20}: {name:string;size?:number}) {
@@ -50,7 +51,7 @@ export default function App(){
     <a className="skip-link" href="#main">Skip to content</a>
     <header className="header"><div className="shell nav">
       <a className="brand" href="#top"><span className="monogram">GN<span>.</span></span><span>Geovanne Navalta<small>Developer portfolio</small></span></a>
-      <nav aria-label="Main navigation" className={mobileOpen?'nav-links open':'nav-links'}>{[['Work','work'],['Skills','skills'],['Experience','experience'],['Contact','contact']].map(([label,id])=><a key={id} href={'#'+id} onClick={()=>setMobileOpen(false)}>{label}</a>)}</nav>
+      <nav aria-label="Main navigation" className={mobileOpen?'nav-links open':'nav-links'}>{[['Work','work'],['Software','software'],['Skills','skills'],['Experience','experience'],['Contact','contact']].map(([label,id])=><a key={id} href={'#'+id} onClick={()=>setMobileOpen(false)}>{label}</a>)}</nav>
       <div className="flex items-center gap-2"><button className="icon-button" aria-label={'Switch to '+(theme==='dark'?'light':'dark')+' mode'} onClick={()=>setTheme(t=>t==='dark'?'light':'dark')}><Icon name={theme==='dark'?'sun':'moon'}/></button><button className="icon-button mobile-menu" aria-label="Toggle navigation" aria-expanded={mobileOpen} onClick={()=>setMobileOpen(v=>!v)}><Icon name={mobileOpen?'close':'menu'}/></button><a className="nav-github" href={profile.github} target="_blank" rel="noreferrer">GitHub <Icon name="arrow" size={15}/></a></div>
     </div></header>
     <main id="main">
@@ -78,13 +79,22 @@ export default function App(){
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5">{visible.map(p=><article className="project-card" key={p.id}><ProjectFlow project={p}/><div className="project-content"><p className="project-label">{p.label}</p><h3>{p.title}</h3><p>{p.description}</p><div className="tags">{p.stack.map(t=><span key={t}>{t}</span>)}</div><button className="text-link project-link" onClick={e=>{opener.current=e.currentTarget;setSelected(p)}} aria-label={'Read case study: '+p.title}>Read case study <Icon name="arrow" size={17}/></button></div></article>)}</div>
         {visible.length===0&&<div className="empty"><h3>No matching projects</h3><p>Try another search or reset the filters.</p><button className="button secondary" onClick={()=>{setCategory('All');setQuery('')}}>Reset filters</button></div>}
       </section>
+      <section id="software" className="section band"><div className="shell">
+        <div className="section-heading"><div><p className="eyebrow">INDEPENDENT SOFTWARE</p><h2>Personal projects<span className="accent">.</span></h2><p>Recovered source releases from my personal development archives, with validation scope and known limitations.</p></div><a className="text-link" href={profile.github} target="_blank" rel="noreferrer">GitHub profile <Icon name="arrow" size={17}/></a></div>
+        <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">{software.map(p=><article className="skill-card software-card" key={p.id}>
+          <div className="flex items-center justify-between gap-3"><Icon name="code"/><span className="software-version">{p.version}</span></div><p className="project-label">{p.platform}</p><h3>{p.title}</h3><p className="software-description">{p.description}</p>
+          <div className="tags">{p.stack.map(s=><span key={s}>{s}</span>)}</div>
+          <div className="software-validation"><strong>Validation</strong><p>{p.validation}</p><p>{p.limitations}</p></div>
+          {p.repository ? <a className="text-link mt-3" href={p.repository} target="_blank" rel="noreferrer">View source repository <Icon name="arrow" size={16}/></a> : <p className="source-status">Source archive reviewed; public repository pending.</p>}
+        </article>)}</div>
+      </div></section>
       <section id="skills" className="section band"><div className="shell"><div className="section-heading"><div><p className="eyebrow">TECHNICAL TOOLKIT</p><h2>Skills & technologies<span className="accent">.</span></h2><p>Tools used across development, integrations, automation and delivery.</p></div></div>
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">{skillGroups.map(g=><article className="skill-card" key={g.title}><Icon name="code"/><h3>{g.title}</h3><div className="tags">{g.items.map(s=><span key={s}>{s}</span>)}</div></article>)}</div></div>
       </section>
       <section id="experience" className="section shell"><div className="section-heading"><div><p className="eyebrow">CAREER JOURNEY</p><h2>Experience<span className="accent">.</span></h2><p>From remote content support to engineering, automation and technical leadership.</p></div></div><div className="timeline">{experience.map(e=><article className="timeline-item" key={e.period}><div className="period">{e.period}</div><div><h3>{e.title}</h3><p>{e.description}</p></div></article>)}</div><a href={profile.about} className="text-link mt-6" target="_blank" rel="noreferrer">More professional background <Icon name="arrow" size={16}/></a></section>
       <section id="contact" className="shell section contact-section"><div className="contact-panel"><div><p className="eyebrow">LET'S CONNECT</p><h2>Have a project in mind?</h2><p>I'm open to remote engineering roles, long-term engagements and contract opportunities.</p><a className="button primary mt-6" href={'mailto:'+profile.email}><Icon name="mail"/> Email me</a></div><div className="contact-links"><a href={'mailto:'+profile.email}><span>Email</span><strong>{profile.email}</strong><Icon name="arrow"/></a><a href={profile.website} target="_blank" rel="noreferrer"><span>Personal website</span><strong>geovannenavalta.com</strong><Icon name="arrow"/></a><a href={profile.studio} target="_blank" rel="noreferrer"><span>Developer-led services</span><strong>automatedhacks.com</strong><Icon name="arrow"/></a><a href={profile.github} target="_blank" rel="noreferrer"><span>GitHub</span><strong>automatedhackscom</strong><Icon name="arrow"/></a><a href={import.meta.env.BASE_URL+'resume.txt'} download><span>Career summary</span><strong>Download resume summary</strong><Icon name="download"/></a></div></div></section>
     </main>
-    <footer><div className="shell footer"><span>© 2026 Geovanne Navalta · v1.0.0</span><span>Project references are self-published; architecture diagrams are illustrative.</span><a href="#top">Back to top ↑</a></div></footer>
+    <footer><div className="shell footer"><span>© 2026 Geovanne Navalta · v1.1.0</span><span>Project references are self-published; architecture diagrams are illustrative.</span><a href="#top">Back to top ↑</a></div></footer>
     <ProjectDialog project={selected} onClose={closeProject}/>
   </>
 }
