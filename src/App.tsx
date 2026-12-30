@@ -85,7 +85,7 @@ export default function App(){
           <div className="flex items-center justify-between gap-3"><Icon name="code"/><span className="software-version">{p.version}</span></div><p className="project-label">{p.platform}</p><h3>{p.title}</h3><p className="software-description">{p.description}</p>
           <div className="tags">{p.stack.map(s=><span key={s}>{s}</span>)}</div>
           <div className="software-validation"><strong>Validation</strong><p>{p.validation}</p><p>{p.limitations}</p></div>
-          {p.repository ? <a className="text-link mt-3" href={p.repository} target="_blank" rel="noreferrer">View source repository <Icon name="arrow" size={16}/></a> : <p className="source-status">Source archive reviewed; public repository pending.</p>}
+          {p.repository ? <a className="text-link mt-3" href={p.repository} target="_blank" rel="noreferrer">View source repository <Icon name="arrow" size={16}/></a> : <p className="source-status">Source archive reviewed; publication withheld pending further verification.</p>}
         </article>)}</div>
       </div></section>
       <section id="skills" className="section band"><div className="shell"><div className="section-heading"><div><p className="eyebrow">TECHNICAL TOOLKIT</p><h2>Skills & technologies<span className="accent">.</span></h2><p>Tools used across development, integrations, automation and delivery.</p></div></div>

@@ -46,4 +46,11 @@ Version 1.1.0 · Developer: Geovanne Navalta · https://geovannenavalta.com/
 
 ## Independent software additions (v1.1.0)
 
-Six reviewed personal source archives are showcased with their release versions, original technologies, test evidence and limitations. Only verified public repository URLs are displayed. Unpublished projects are explicitly marked pending. See [software review](docs/SOFTWARE_REVIEW.md) for the publication boundaries.
+Six reviewed personal source archives are showcased with their release versions, original technologies, test evidence and limitations. Only verified public repository URLs are displayed. Four independent software repositories are linked; two remain unpublished pending additional verification. See [software review](docs/SOFTWARE_REVIEW.md) for the publication boundaries.
+
+### Public source repositories
+
+- [screen-capture](https://github.com/automatedhackscom/geovanne-navalta-screen-capture)
+- [gesture](https://github.com/automatedhackscom/geovanne-navalta-hand-gesture-mouse-controller)
+- [media](https://github.com/automatedhackscom/geovanne-navalta-media-converter)
+- [drive-audit](https://github.com/automatedhackscom/geovanne-navalta-google-drive-storage-audit)

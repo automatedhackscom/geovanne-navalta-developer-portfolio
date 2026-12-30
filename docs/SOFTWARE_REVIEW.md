@@ -3,8 +3,7 @@
 Review date: 2026-12-30. Six independent software archives were recovered and
 selected for portfolio descriptions after preliminary review. Core app logic
 was not changed. Public repository links are added only after a repository
-has been created and verified. The existing React portfolio is the only
-verified public source repository at this stage.
+has been created and verified. Four independent source repositories were published and verified, in addition to the existing React portfolio. Scanner and Countdown remain unpublished pending further verification.
 
 - Screen Capture 1.5.4: seven portable core test programs passed.
 - Hand Gesture Mouse Controller 1.2.5: 52 core assertions passed.
@@ -19,3 +18,12 @@ No live Windows UI, Android APK/runtime, customer systems, Google account
 or physical GPU/camera were tested. Client-associated or credential-bearing
 packages, incomplete source exports and extensions with unresolved browser
 validation were not published. No new open-source licenses were granted.
+
+## Published repositories
+
+- [screen-capture](https://github.com/automatedhackscom/geovanne-navalta-screen-capture)
+- [gesture](https://github.com/automatedhackscom/geovanne-navalta-hand-gesture-mouse-controller)
+- [media](https://github.com/automatedhackscom/geovanne-navalta-media-converter)
+- [drive-audit](https://github.com/automatedhackscom/geovanne-navalta-google-drive-storage-audit)
+
+Source commit success and representative Git blob hashes were checked. Publication does not establish native runtime certification.
