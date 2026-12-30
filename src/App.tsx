@@ -91,9 +91,9 @@ export default function App(){
         </article>)}</div>
       </div></section>
       <section id="themes" className="section shell">
-        <div className="section-heading"><div><p className="eyebrow">WORDPRESS ENGINEERING</p><h2>Custom WordPress themes<span className="accent">.</span></h2><p>Original archived WordPress theme releases with complete source, assets and documentation.</p></div></div>
-        <div className="wp-theme-grid">{publishedWordPressThemes.map(t=><article className="wp-theme-card" key={t.id}><Icon name="code" size={19}/><div><h3>{t.title}</h3><p>WordPress · original theme project</p><a className="text-link" href={wordpressSourceLink(t.id)} target="_blank" rel="noreferrer">View complete source project <Icon name="arrow" size={15}/></a></div><span className="software-version">v{t.version}</span></article>)}</div>
-        <p className="wp-archive-note">Historical release, not a claim of current installation or WordPress runtime certification.</p>
+        <div className="section-heading"><div><p className="eyebrow">WORDPRESS ENGINEERING</p><h2>Custom WordPress themes<span className="accent">.</span></h2><p>Reviewed original WordPress theme source projects with documentation and public source links.</p></div></div>
+        <div className="wp-theme-grid">{publishedWordPressThemes.map(t=><article className="wp-theme-card" key={t.id}><Icon name="code" size={19}/><div><h3>{t.title}</h3><p>WordPress · {t.id === 'atlanta-lights-quora-theme' ? 'sanitized source preview' : 'original archived theme'}</p><a className="text-link" href={wordpressSourceLink(t.id)} target="_blank" rel="noreferrer">View source project <Icon name="arrow" size={15}/></a></div><span className="software-version">v{t.version}</span></article>)}</div>
+        <p className="wp-archive-note">Historical source projects; the Community preview uses sanitized configuration and replacement artwork. WordPress runtime testing has not been performed.</p>
       </section>
       <section id="android" className="section shell">
         <div className="section-heading"><div><p className="eyebrow">NATIVE MOBILE DEVELOPMENT</p><h2>Android Studio projects<span className="accent">.</span></h2><p>17 original Android Studio source projects with Gradle configuration, Java implementation and resources.</p></div></div>

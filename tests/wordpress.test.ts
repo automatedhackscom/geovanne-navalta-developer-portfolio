@@ -13,7 +13,8 @@ test('archive filtering is case insensitive and handles no matches',()=>{
  assert.equal(filterWordPressThemes('not-a-theme').length,0)
 })
 
-test('only the verified complete release has a public link',()=>{
+test('only the two reviewed public source projects have links',()=>{
  assert.equal(wordpressSourceLink('atlanta-lumina'),wordpressSourceRepository+'/tree/main/themes/atlanta-lumina')
- assert.equal(wordpressThemes.filter(t=>wordpressSourceLink(t.id)).length,1)
+ assert.equal(wordpressSourceLink('atlanta-lights-quora-theme'),wordpressSourceRepository+'/tree/main/themes/atlanta-lights-community')
+ assert.equal(wordpressThemes.filter(t=>wordpressSourceLink(t.id)).length,2)
 })
