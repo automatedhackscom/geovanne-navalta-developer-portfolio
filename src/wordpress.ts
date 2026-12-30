@@ -179,6 +179,6 @@ export function filterWordPressThemes(query: string) {
 export const wordpressSourceRepository = 'https://github.com/automatedhackscom/geovanne-navalta-wordpress-theme-source-samples'
 export const publishedWordPressThemes = wordpressThemes.filter(t => t.id === 'atlanta-lumina' || t.id === 'atlanta-lights-quora-theme')
 export function wordpressSourceLink(id: typeof wordpressThemes[number]['id']) {
-  if (id === 'atlanta-lights-quora-theme') return wordpressSourceRepository + '/tree/main/themes/atlanta-lights-community'
+  if (id === 'atlanta-lights-quora-theme') return 'https://github.com/automatedhackscom/geovanne-navalta-atlanta-lights-community'
   return id === 'atlanta-lumina' ? wordpressSourceRepository + '/tree/main/themes/' + id : undefined
 }
