@@ -13,8 +13,9 @@ test('archive filtering is case insensitive and handles no matches',()=>{
  assert.equal(filterWordPressThemes('not-a-theme').length,0)
 })
 
-test('only the two reviewed public source projects have links',()=>{
+test('only the three reviewed public source projects have links',()=>{
  assert.equal(wordpressSourceLink('atlanta-lumina'),wordpressSourceRepository+'/tree/main/themes/atlanta-lumina')
  assert.equal(wordpressSourceLink('atlanta-lights-quora-theme'),'https://github.com/automatedhackscom/geovanne-navalta-atlanta-lights-community')
- assert.equal(wordpressThemes.filter(t=>wordpressSourceLink(t.id)).length,2)
+ assert.equal(wordpressSourceLink('christmas-light-installers-atlanta-theme'),wordpressSourceRepository+'/tree/main/themes/christmas-light-installers-atlanta-theme')
+ assert.equal(wordpressThemes.filter(t=>wordpressSourceLink(t.id)).length,3)
 })
